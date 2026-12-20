@@ -1,0 +1,8 @@
+{
+  "name": "HolyRead",
+  "description": "Lire • Noter • Apprendre — Lecteur PDF intelligent et espace personnel d\u0027apprentissage hors ligne.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

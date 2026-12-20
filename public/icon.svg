@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="hr-grad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#155EEF"/>
+      <stop offset="100%" stop-color="#1043B3"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#hr-grad)"/>
+  <rect x="96" y="116" width="144" height="280" rx="20" fill="#FFFFFF"/>
+  <rect x="272" y="116" width="144" height="280" rx="20" fill="#FFFFFF"/>
+  <rect x="228" y="132" width="56" height="256" rx="8" fill="#DCE9FF"/>
+  <path d="M314 102h52v144l-26-22-26 22V102z" fill="#DCE9FF"/>
+  <rect x="128" y="176" width="80" height="16" rx="8" fill="#155EEF"/>
+  <rect x="128" y="224" width="80" height="16" rx="8" fill="#155EEF" opacity="0.65"/>
+  <rect x="128" y="272" width="60" height="16" rx="8" fill="#155EEF" opacity="0.4"/>
+  <rect x="304" y="272" width="80" height="16" rx="8" fill="#155EEF" opacity="0.65"/>
+  <rect x="304" y="320" width="64" height="16" rx="8" fill="#155EEF" opacity="0.4"/>
+</svg>

@@ -1,0 +1,926 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    /* Papier de cahier chaud — palette par défaut (fidèle à la maquette) */
+    --hr-bg: #F8F4EC;
+    --hr-sidebar-bg: #F5F0E6;
+    --hr-open-btn-bg: #F3E7D0;
+    --hr-open-btn-hover: #EBDCBE;
+    --hr-nav-active-bg: #EBE4D5;
+    --hr-kraft-card: #F3EAD3;
+    --hr-kraft-border: #DDD0B5;
+    --hr-notepad-inner: #FDFBF5;
+    --hr-surface: #FFFDF8;
+    --hr-surface-subtle: #F1ECE1;
+    --hr-text: #1F232E;
+    --hr-text-muted: #626570;
+    --hr-border: #D9D0C1;
+    --hr-border-strong: #B9AE9A;
+    --hr-border-soft: #E6DFD2;
+    --hr-shadow-color: rgba(31, 35, 46, 0.08);
+    --hr-paper-shadow: 0 2px 8px rgba(31, 35, 46, 0.06), 0 1px 2px rgba(31, 35, 46, 0.05);
+    --hr-paper-shadow-lg: 0 12px 32px rgba(31, 35, 46, 0.11), 0 2px 6px rgba(31, 35, 46, 0.06);
+    --hr-accent: #2B59C3;
+    --hr-accent-hover: #1F449C;
+    --hr-accent-soft: #E4ECFA;
+    --hr-accent-fg: #FFFFFF;
+
+    /* Lignes & marge de cahier */
+    --hr-notebook-line: #E6DFD2;
+    --hr-notebook-margin: rgba(214, 110, 110, 0.28);
+    --hr-paper-dot: rgba(31, 35, 46, 0.11);
+    --hr-density-pad: 1.5rem;
+
+    /* Tons surligneur / fiches bristol */
+    --hr-note-yellow: #FCF3CF;
+    --hr-note-mint: #E2F3E8;
+    --hr-note-coral: #FBE6E2;
+    --hr-note-lavender: #ECEAF9;
+    --hr-note-sky: #E4ECFA;
+
+    /* Accents secondaires de fiches */
+    --hr-ochre: #E6B655;
+    --hr-sage: #5E9C76;
+    --hr-coral: #D9786C;
+    --hr-lavender: #7A77B9;
+
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    color-scheme: light;
+  }
+
+  /* Accents configurables */
+  html[data-accent="cobalt"] {
+    --hr-accent: #2B59C3;
+    --hr-accent-hover: #1F449C;
+    --hr-accent-soft: #E4ECFA;
+    --hr-accent-fg: #FFFFFF;
+  }
+
+  html[data-accent="charcoal"] {
+    --hr-accent: #1F232E;
+    --hr-accent-hover: #11141C;
+    --hr-accent-soft: #EAE6DD;
+    --hr-accent-fg: #FFFFFF;
+  }
+
+  html[data-accent="sage"] {
+    --hr-accent: #5E9C76;
+    --hr-accent-hover: #467D5C;
+    --hr-accent-soft: #E6F2EA;
+    --hr-accent-fg: #FFFFFF;
+  }
+
+  html[data-accent="ochre"] {
+    --hr-accent: #B98324;
+    --hr-accent-hover: #946616;
+    --hr-accent-soft: #F9EFD6;
+    --hr-accent-fg: #FFFFFF;
+  }
+
+  html[data-accent="coral"] {
+    --hr-accent: #D9786C;
+    --hr-accent-hover: #B95B50;
+    --hr-accent-soft: #FBEAE7;
+    --hr-accent-fg: #FFFFFF;
+  }
+
+  html[data-accent="lavender"] {
+    --hr-accent: #7A77B9;
+    --hr-accent-hover: #5F5C9C;
+    --hr-accent-soft: #ECEBF8;
+    --hr-accent-fg: #FFFFFF;
+  }
+
+  html[data-accent="indigo"] {
+    --hr-accent: #3730A3;
+    --hr-accent-hover: #312E81;
+    --hr-accent-soft: #E0E7FF;
+    --hr-accent-fg: #FFFFFF;
+  }
+
+  html[data-accent="teal"] {
+    --hr-accent: #0F766E;
+    --hr-accent-hover: #115E59;
+    --hr-accent-soft: #CCFBF1;
+    --hr-accent-fg: #FFFFFF;
+  }
+
+  html[data-accent="amber"] {
+    --hr-accent: #B45309;
+    --hr-accent-hover: #92400E;
+    --hr-accent-soft: #FEF3C7;
+    --hr-accent-fg: #FFFFFF;
+  }
+
+  /* Cahier Nocturne / Mode sombre doux */
+  html.dark {
+    --hr-bg: #151821;
+    --hr-sidebar-bg: #181C26;
+    --hr-open-btn-bg: #262C3D;
+    --hr-open-btn-hover: #2E364A;
+    --hr-nav-active-bg: #232838;
+    --hr-kraft-card: #222633;
+    --hr-kraft-border: #363D52;
+    --hr-notepad-inner: #1B1F2B;
+    --hr-surface: #1D212E;
+    --hr-surface-subtle: #252A3A;
+    --hr-text: #F0EBE1;
+    --hr-text-muted: #A4ACC0;
+    --hr-border: #343A4E;
+    --hr-border-strong: #4A526D;
+    --hr-border-soft: #2A3041;
+    --hr-shadow-color: rgba(6, 8, 13, 0.45);
+    --hr-paper-shadow: 0 3px 10px rgba(6, 8, 13, 0.35), 0 1px 2px rgba(6, 8, 13, 0.25);
+    --hr-paper-shadow-lg: 0 14px 36px rgba(6, 8, 13, 0.52), 0 2px 6px rgba(6, 8, 13, 0.3);
+    --hr-accent: #6E95F7;
+    --hr-accent-hover: #557FEF;
+    --hr-accent-soft: rgba(110, 149, 247, 0.2);
+    --hr-accent-fg: #0F1420;
+    --hr-notebook-line: rgba(240, 235, 225, 0.06);
+    --hr-notebook-margin: rgba(217, 120, 108, 0.22);
+    --hr-paper-dot: rgba(240, 235, 225, 0.09);
+
+    --hr-note-yellow: rgba(230, 182, 85, 0.16);
+    --hr-note-mint: rgba(94, 156, 118, 0.16);
+    --hr-note-coral: rgba(217, 120, 108, 0.16);
+    --hr-note-lavender: rgba(122, 119, 185, 0.18);
+    --hr-note-sky: rgba(110, 149, 247, 0.16);
+
+    color-scheme: dark;
+  }
+
+  html.dark[data-accent="charcoal"] {
+    --hr-accent: #D8D3C7;
+    --hr-accent-hover: #F0EBE1;
+    --hr-accent-soft: rgba(216, 211, 199, 0.18);
+    --hr-accent-fg: #151821;
+  }
+
+  html.dark[data-accent="sage"] {
+    --hr-accent: #7BC496;
+    --hr-accent-hover: #64B281;
+    --hr-accent-soft: rgba(123, 196, 150, 0.18);
+  }
+
+  html.dark[data-accent="ochre"] {
+    --hr-accent: #E6B655;
+    --hr-accent-hover: #D4A13E;
+    --hr-accent-soft: rgba(230, 182, 85, 0.18);
+  }
+
+  html.dark[data-accent="coral"] {
+    --hr-accent: #EC9388;
+    --hr-accent-hover: #DE7B6F;
+    --hr-accent-soft: rgba(236, 147, 136, 0.18);
+  }
+
+  html.dark[data-accent="lavender"] {
+    --hr-accent: #A29FE0;
+    --hr-accent-hover: #8C88D4;
+    --hr-accent-soft: rgba(162, 159, 224, 0.18);
+  }
+
+  html.dark[data-accent="indigo"] {
+    --hr-accent: #818CF8;
+    --hr-accent-hover: #6366F1;
+    --hr-accent-soft: rgba(129, 140, 248, 0.22);
+  }
+
+  html.dark[data-accent="teal"] {
+    --hr-accent: #2DD4BF;
+    --hr-accent-hover: #14B8A6;
+    --hr-accent-soft: rgba(45, 212, 191, 0.2);
+  }
+
+  html.dark[data-accent="amber"] {
+    --hr-accent: #FBBF24;
+    --hr-accent-hover: #F59E0B;
+    --hr-accent-soft: rgba(251, 191, 36, 0.2);
+  }
+
+  /* Preset Papier Blanc Pur */
+  html[data-paper="pure"]:not(.dark) {
+    --hr-bg: #FAF9F5;
+    --hr-surface: #FFFFFF;
+    --hr-surface-subtle: #F2F1EC;
+    --hr-border: #E2DFD7;
+    --hr-border-soft: #ECEAE3;
+    --hr-notebook-line: transparent;
+    --hr-notebook-margin: transparent;
+  }
+
+  /* ========================================================================
+     TRYHARD INK STYLE (Monochrome brut, dessiné, traits de pinceau & ratures)
+     ======================================================================== */
+  html[data-style="tryhard"] {
+    --hr-bg: #F4F4F1;
+    --hr-sidebar-bg: #FFFFFF;
+    --hr-open-btn-bg: #0B0B0D;
+    --hr-open-btn-hover: #222228;
+    --hr-nav-active-bg: #0B0B0D;
+    --hr-kraft-card: #FFFFFF;
+    --hr-kraft-border: #0B0B0D;
+    --hr-notepad-inner: #F8F8F5;
+    --hr-surface: #FFFFFF;
+    --hr-surface-subtle: #EAEAE4;
+    --hr-text: #0B0B0D;
+    --hr-text-muted: #4B4E57;
+    --hr-border: #0B0B0D;
+    --hr-border-strong: #0B0B0D;
+    --hr-border-soft: #C7C7BF;
+    --hr-shadow-color: #0B0B0D;
+    --hr-paper-shadow: 3px 3px 0px #0B0B0D;
+    --hr-paper-shadow-lg: 4px 4px 0px #0B0B0D;
+    --hr-accent: #0B0B0D;
+    --hr-accent-hover: #222228;
+    --hr-accent-soft: #E5E5DF;
+    --hr-accent-fg: #FFFFFF;
+    --hr-paper-dot: rgba(11, 11, 13, 0.055);
+    --hr-notebook-line: rgba(11, 11, 13, 0.08);
+    --hr-notebook-margin: rgba(11, 11, 13, 0.14);
+    --hr-note-yellow: #EAEAE4;
+    --hr-note-mint: #F0F0EC;
+    --hr-note-coral: #E3E3DC;
+    --hr-note-lavender: #ECECE6;
+    --hr-note-sky: #F4F4F1;
+  }
+
+  html.dark[data-style="tryhard"] {
+    --hr-bg: #0B0B0D;
+    --hr-sidebar-bg: #111115;
+    --hr-open-btn-bg: #F4F4F1;
+    --hr-open-btn-hover: #FFFFFF;
+    --hr-nav-active-bg: #F4F4F1;
+    --hr-kraft-card: #16161B;
+    --hr-kraft-border: #EAEAE4;
+    --hr-notepad-inner: #1D1D24;
+    --hr-surface: #141418;
+    --hr-surface-subtle: #1D1D24;
+    --hr-text: #F4F4F1;
+    --hr-text-muted: #A4A7B3;
+    --hr-border: #EAEAE4;
+    --hr-border-strong: #EAEAE4;
+    --hr-border-soft: #2E2E38;
+    --hr-shadow-color: #EAEAE4;
+    --hr-paper-shadow: 3px 3px 0px #EAEAE4;
+    --hr-paper-shadow-lg: 4px 4px 0px #EAEAE4;
+    --hr-accent: #F4F4F1;
+    --hr-accent-hover: #FFFFFF;
+    --hr-accent-soft: #22222B;
+    --hr-accent-fg: #0B0B0D;
+    --hr-paper-dot: rgba(244, 244, 241, 0.045);
+    --hr-notebook-line: rgba(244, 244, 241, 0.08);
+    --hr-notebook-margin: rgba(244, 244, 241, 0.14);
+    --hr-note-yellow: #1D1D24;
+    --hr-note-mint: #1A1A20;
+    --hr-note-coral: #22222A;
+    --hr-note-lavender: #1F1F27;
+    --hr-note-sky: #18181E;
+  }
+
+  html.ui-scale-compact {
+    font-size: 14px;
+  }
+
+  html.ui-scale-standard {
+    font-size: 15px;
+  }
+
+  html.ui-scale-comfortable {
+    font-size: 16.5px;
+  }
+
+  html.density-compact {
+    --hr-density-pad: 1rem;
+  }
+
+  html.density-balanced {
+    --hr-density-pad: 1.5rem;
+  }
+
+  html.density-airy {
+    --hr-density-pad: 2rem;
+  }
+
+  html.reduce-animations *,
+  html.reduce-animations *::before,
+  html.reduce-animations *::after,
+  html[data-anim="none"] *,
+  html[data-anim="none"] *::before,
+  html[data-anim="none"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--hr-bg);
+    color: var(--hr-text);
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 180ms ease-out, color 180ms ease-out;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Bricolage Grotesque', 'DM Sans', sans-serif;
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  code, pre, kbd, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+/* ==========================================================================
+   FOND CAHIER (Ligné, Quadrillé, Pointillé, Pur, Nocturne, Tryhard)
+   ========================================================================== */
+
+.hr-paper-bg {
+  background-color: var(--hr-bg);
+  background-image: none;
+}
+
+/* Ligné par défaut */
+html[data-paper="lined"][data-lines="true"] .hr-notebook-sheet {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    var(--hr-notebook-line) 31px,
+    var(--hr-notebook-line) 32px
+  );
+  background-position: 0 12px;
+}
+
+/* Quadrillé */
+html[data-paper="grid"][data-lines="true"] .hr-notebook-sheet {
+  background-image:
+    linear-gradient(to right, var(--hr-notebook-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hr-notebook-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Pointillé */
+html[data-paper="dotted"][data-lines="true"] .hr-notebook-sheet {
+  background-image: radial-gradient(var(--hr-paper-dot) 1.1px, transparent 1.1px);
+  background-size: 20px 20px;
+}
+
+/* Nocturne avec lignes subtiles si activées */
+html[data-paper="night"][data-lines="true"] .hr-notebook-sheet {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    var(--hr-notebook-line) 31px,
+    var(--hr-notebook-line) 32px
+  );
+}
+
+/* Marge rose discrète du cahier */
+.hr-notebook-margin-line {
+  display: none;
+}
+
+html[data-margin="true"] .hr-notebook-margin-line {
+  display: block;
+  background-color: var(--hr-notebook-margin);
+}
+
+html[data-paper="pure"] .hr-notebook-margin-line {
+  display: none;
+}
+
+/* ==========================================================================
+   CARTES PAPIER & FICHES BRISTOL TACTILES
+   ========================================================================== */
+
+.hr-card {
+  background-color: var(--hr-surface);
+  border: 1px solid var(--hr-border);
+  border-radius: 0.875rem;
+  box-shadow: var(--hr-paper-shadow);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 140ms ease-out,
+    background-color 140ms ease-out;
+}
+
+.hr-card-interactive:hover {
+  transform: translateY(-1.5px);
+  border-color: var(--hr-border-strong);
+  box-shadow: 0 6px 16px rgba(31, 35, 46, 0.09), 0 2px 4px rgba(31, 35, 46, 0.05);
+}
+
+.hr-card-interactive:active {
+  transform: translateY(0px);
+  box-shadow: 0 1px 3px rgba(31, 35, 46, 0.08);
+}
+
+.hr-card-lg {
+  background-color: var(--hr-surface);
+  border: 1px solid var(--hr-border);
+  border-radius: 1rem;
+  box-shadow: var(--hr-paper-shadow-lg);
+}
+
+.hr-drawn-box {
+  background-color: var(--hr-surface);
+  border: 1px solid var(--hr-border);
+  box-shadow: var(--hr-paper-shadow);
+}
+
+.hr-drawn-input {
+  background-color: var(--hr-surface);
+  border: 1px solid var(--hr-border);
+  color: var(--hr-text);
+  border-radius: 0.625rem;
+  transition: box-shadow 140ms ease-out, border-color 140ms ease-out;
+}
+
+.hr-drawn-input:focus {
+  outline: none;
+  border-color: var(--hr-accent);
+  box-shadow: 0 0 0 3px var(--hr-accent-soft);
+}
+
+.hr-btn-shadow {
+  border: 1px solid var(--hr-border);
+  box-shadow: 0 1.5px 3px rgba(31, 35, 46, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 130ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 130ms ease-out,
+    border-color 130ms ease-out;
+}
+
+.hr-btn-shadow:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(31, 35, 46, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.hr-btn-shadow:active:not(:disabled) {
+  transform: translateY(0.5px);
+  box-shadow: 0 1px 2px rgba(31, 35, 46, 0.08);
+}
+
+/* Repère typographique propre pour compteurs discrets */
+.hr-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border: 1px solid var(--hr-border-soft);
+  background-color: var(--hr-surface-subtle);
+  color: var(--hr-text-muted);
+  border-radius: 0.4rem;
+  padding: 0.08rem 0.4rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Touche clavier */
+.hr-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4rem;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--hr-border-strong);
+  border-bottom-width: 2.5px;
+  border-radius: 0.375rem;
+  background-color: var(--hr-surface);
+  color: var(--hr-text);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+/* Fiche bristol lignée */
+.hr-bristol-ruled {
+  background-color: var(--hr-surface);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(43, 89, 195, 0.07) 31px,
+    rgba(43, 89, 195, 0.07) 32px
+  );
+}
+
+html.dark .hr-bristol-ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(164, 173, 194, 0.08) 31px,
+    rgba(164, 173, 194, 0.08) 32px
+  );
+}
+
+/* Bande masking-tape translucide sur les fiches épinglées */
+.hr-washi-tape {
+  position: relative;
+}
+
+.hr-washi-tape::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 54px;
+  height: 14px;
+  background-color: rgba(243, 229, 186, 0.85);
+  border: 1px solid rgba(212, 197, 163, 0.75);
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(31, 35, 46, 0.08);
+  pointer-events: none;
+}
+
+html.dark .hr-washi-tape::before {
+  background-color: rgba(183, 152, 78, 0.36);
+  border-color: rgba(140, 122, 75, 0.45);
+}
+
+/* ==========================================================================
+   RENDU PDF HD + TEINTES NON-DESTRUCTIVES (Mode Roman & Cours PDF)
+   ========================================================================== */
+
+.hr-pdf-page {
+  transform: none;
+}
+
+.hr-pdf-canvas {
+  display: block;
+  transform: none;
+  image-rendering: auto;
+  transition: filter 200ms ease-out;
+}
+
+html[data-pdf-tint="cream"] .hr-pdf-canvas {
+  filter: sepia(0.14) brightness(0.99) contrast(1.01);
+}
+
+html[data-pdf-tint="sepia"] .hr-pdf-canvas {
+  filter: sepia(0.32) brightness(0.96) contrast(1.02);
+}
+
+html[data-pdf-tint="soft-invert"] .hr-pdf-canvas {
+  filter: invert(0.88) hue-rotate(180deg) contrast(0.95);
+}
+
+/* PDF.js v5 TextLayer alignment & selection rules — strictly transparent */
+.textLayer {
+  color-scheme: only light;
+  position: absolute;
+  text-align: initial;
+  inset: 0;
+  overflow: clip;
+  opacity: 1;
+  line-height: 1;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  caret-color: var(--hr-accent);
+  z-index: 2;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor, 1) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+
+.textLayer :is(span, br, mark) {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+  user-select: text;
+}
+
+.textLayer > :not(.markedContent),
+.textLayer .markedContent span:not(.markedContent) {
+  z-index: 1;
+  --font-height: 0;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x: 1;
+  --rotate: 0deg;
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+
+.textLayer .markedContent {
+  display: contents;
+}
+
+.textLayer ::selection {
+  background: rgba(43, 89, 195, 0.25);
+  color: transparent;
+}
+
+.holyread-pdf-highlight {
+  background-color: rgba(230, 182, 85, 0.45);
+  color: transparent;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(185, 131, 36, 0.45);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(98, 101, 112, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(98, 101, 112, 0.46);
+}
+
+/* ==========================================================================
+   ANIMATIONS PAPIER CHIFFONNÉ & DÉPLISSAGE (GPU-only)
+   ========================================================================== */
+
+@keyframes hrFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hrPdfUnfold {
+  0% {
+    opacity: 0;
+    transform: scale(0.955) rotate(-0.8deg) translateY(8px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.004) rotate(0.2deg) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg) translateY(0);
+  }
+}
+
+@keyframes hrNoteCrumpleExit {
+  0% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  45% {
+    opacity: 0.72;
+    transform: scale(0.86) rotate(-4deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.58) rotate(8deg) translateY(8px);
+  }
+}
+
+@keyframes hrNotePostitEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) rotate(-1.2deg) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes hrPageTurnLift {
+  0% {
+    opacity: 0.85;
+    transform: translateY(3px) scale(0.996);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hr-page-enter {
+  animation: hrFadeSlideIn 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hr-pdf-unfold {
+  animation: hrPdfUnfold 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hr-page-turn-lift {
+  animation: hrPageTurnLift 190ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hr-note-enter {
+  animation: hrNotePostitEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hr-note-crumple-exit {
+  animation: hrNoteCrumpleExit 230ms cubic-bezier(0.4, 0, 0.6, 1) forwards;
+  pointer-events: none;
+}
+
+html[data-anim="subtle"] .hr-pdf-unfold,
+html[data-anim="subtle"] .hr-note-enter,
+html[data-anim="subtle"] .hr-page-enter,
+html[data-anim="subtle"] .hr-page-turn-lift {
+  animation-duration: 140ms;
+}
+
+/* Navigation active maquette : fond beige doux + barre verticale bleue à gauche + texte bleu */
+.hr-nav-active {
+  background-color: var(--hr-nav-active-bg);
+  color: var(--hr-accent);
+  border-color: transparent;
+}
+
+.hr-nav-active .hr-nav-active-icon {
+  color: var(--hr-accent);
+}
+
+.hr-open-pdf-btn {
+  background-color: var(--hr-open-btn-bg);
+  color: var(--hr-text);
+  border: 1px solid var(--hr-border-strong);
+  box-shadow: 0 1px 2px rgba(31, 35, 46, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: background-color 140ms ease-out, transform 130ms ease-out, box-shadow 140ms ease-out;
+}
+
+.hr-open-pdf-btn:hover {
+  background-color: var(--hr-open-btn-hover);
+  transform: translateY(-0.5px);
+  box-shadow: 0 2px 6px rgba(31, 35, 46, 0.09);
+}
+
+html[data-style="tryhard"] .hr-open-pdf-btn {
+  background-color: var(--hr-accent);
+  color: var(--hr-accent-fg);
+  border: 2px solid var(--hr-border);
+  box-shadow: 4px 4px 0px var(--hr-shadow-color);
+}
+
+/* Panneau carnet flottant kraft-crème épinglé */
+.hr-kraft-card {
+  background-color: var(--hr-kraft-card);
+  border: 1px solid var(--hr-kraft-border);
+  box-shadow: 0 10px 28px rgba(31, 35, 46, 0.1), 0 2px 6px rgba(31, 35, 46, 0.05);
+}
+
+.hr-notepad-inner {
+  background-color: var(--hr-notepad-inner);
+  border: 1px solid var(--hr-border-soft);
+  box-shadow: 0 3px 10px rgba(31, 35, 46, 0.06);
+}
+
+/* Zone lecteur transparente sur le papier ligné du cahier */
+.hr-reader-canvas-backdrop {
+  background-color: transparent;
+}
+
+.hr-accent-bg {
+  background-color: var(--hr-accent);
+  color: var(--hr-accent-fg, #FFFFFF);
+}
+
+.hr-accent-bg:hover:not(:disabled) {
+  background-color: var(--hr-accent-hover);
+}
+
+.hr-accent-text {
+  color: var(--hr-accent);
+}
+
+.hr-accent-soft {
+  background-color: var(--hr-accent-soft);
+}
+
+/* ==========================================================================
+   TRYHARD INK OVERRIDES (préservé sur option)
+   ========================================================================== */
+.hr-tryhard-only {
+  display: none;
+}
+
+html[data-style="tryhard"] .hr-tryhard-only {
+  display: block;
+}
+
+html[data-style="tryhard"] .hr-paper-bg {
+  background-color: var(--hr-bg);
+  background-image: none;
+}
+
+html[data-style="tryhard"] .hr-sketch-zone {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0px,
+    transparent 11px,
+    rgba(11, 11, 13, 0.04) 11px,
+    rgba(11, 11, 13, 0.04) 12px
+  );
+}
+
+html.dark[data-style="tryhard"] .hr-sketch-zone {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0px,
+    transparent 11px,
+    rgba(244, 244, 241, 0.045) 11px,
+    rgba(244, 244, 241, 0.045) 12px
+  );
+}
+
+html[data-style="tryhard"] .hr-reader-canvas-backdrop {
+  background-color: #E7E7E1;
+  background-image: none;
+}
+
+html.dark[data-style="tryhard"] .hr-reader-canvas-backdrop {
+  background-color: #08080A;
+  background-image: none;
+}
+
+html[data-style="tryhard"] .hr-card,
+html[data-style="tryhard"] .hr-card-lg,
+html[data-style="tryhard"] .hr-btn-shadow {
+  border-width: 2px;
+  border-radius: 0.45rem;
+  box-shadow: 4px 4px 0px var(--hr-shadow-color);
+}
+
+html[data-style="tryhard"] .hr-btn-shadow:active:not(:disabled),
+html[data-style="tryhard"] .hr-card-interactive:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--hr-shadow-color);
+}
+
+html[data-style="tryhard"] .hr-nav-active {
+  background-color: var(--hr-accent);
+  color: var(--hr-accent-fg);
+  border-radius: 0.45rem;
+  box-shadow: 4px 4px 0px var(--hr-shadow-color);
+}
+
+html[data-style="tryhard"] .hr-nav-active .hr-nav-active-icon {
+  color: var(--hr-accent-fg);
+}
+
+html[data-style="tryhard"] .hr-nav-active .hr-stamp {
+  background-color: var(--hr-surface);
+  color: var(--hr-text);
+  border-color: var(--hr-border);
+}
+
+html[data-style="tryhard"] .hr-tab-active {
+  background-color: var(--hr-accent);
+  color: var(--hr-accent-fg);
+  border-color: var(--hr-border);
+  border-bottom-color: var(--hr-border);
+  border-radius: 0.45rem 0.45rem 0 0;
+}
+
+html[data-style="tryhard"] .hr-tab-active .hr-tab-active-icon {
+  color: var(--hr-accent-fg);
+}
+
+html[data-style="tryhard"] .hr-tab-active .hr-stamp {
+  background-color: var(--hr-surface);
+  color: var(--hr-text);
+}
+
+html[data-style="tryhard"] .hr-washi-tape::before {
+  background-color: var(--hr-accent);
+  border-color: var(--hr-border);
+  opacity: 0.9;
+}
